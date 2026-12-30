@@ -1,5 +1,7 @@
 # CS 290Q: QEMU Architecture & Virtualization Engineering
 
+> **Live Course Portal**: [https://chengyu2000311.github.io/virtualizationCourseByProfGemini/](https://chengyu2000311.github.io/virtualizationCourseByProfGemini/)
+>
 > **Course Overview**: A self-paced, university-style systems course (modeled on MIT 6.828 / 6.1810 and Stanford graduate OS seminars) covering **QEMU internals and virtualization engineering**. Classical virtualization theory is paired line-by-line with your local QEMU `11.2.50` checkout and hands-on labs tailored for Apple Silicon macOS.
 
 ---
@@ -39,7 +41,7 @@
 ```
 
 > **How to Use**:
-> - **Web Portal (recommended)**: Open [`./index.html`](./index.html) directly in your browser (works offline over `file://`, zero CORS issues; progress and notes persist in `localStorage`) — or enable **GitHub Pages** (`Settings → Pages → main / root`) to host it online. Lectures default to **Slides mode** with a 1-click toggle to full **Notes mode**.
+> - **Web Portal (recommended)**: Visit the live site at [https://chengyu2000311.github.io/virtualizationCourseByProfGemini/](https://chengyu2000311.github.io/virtualizationCourseByProfGemini/), or open [`./index.html`](./index.html) directly in your browser (works offline over `file://`, zero CORS issues; progress and notes persist in `localStorage`). Lectures default to **Slides mode** with a 1-click toggle to full **Notes mode**.
 > - **Local VS Code Deep Links**: Source chips link to upstream QEMU GitLab by default. To jump straight to your local QEMU checkout in VS Code, click **`⚙ Path`** in the web portal footer (stored only in your browser's `localStorage`), or rebuild with `QEMU_REPO=/path/to/your/qemu python3 build_site.py`.
 > - **Markdown Readers**: You can also open this folder in **Obsidian** or **VS Code** (with Mermaid preview). Keep this course repository separate from your QEMU git checkout so your QEMU working tree stays clean.
 
