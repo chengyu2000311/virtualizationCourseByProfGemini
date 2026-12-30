@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS 290Q: QEMU Architecture &amp; Virtualization Engineering</title>
+  <link rel="stylesheet" href="./web/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" aria-label="Course Navigation">
+      <div class="sidebar-brand">
+        <span class="brand-badge">CS 290Q · QEMU 11.2.50</span>
+        <div class="brand-title">QEMU Architecture &amp; Virtualization</div>
+        <p class="brand-sub">Apple Silicon macOS Local Study Portal</p>
+      </div>
+
+      <div class="sidebar-search">
+        <input
+          type="search"
+          id="sidebar-search-input"
+          class="search-input"
+          placeholder="Search slides, labs, checkpoints..."
+          aria-label="Search course content"
+        >
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-label">Overview</div>
+        <a class="nav-item" href="#syllabus" data-route="syllabus">
+          <span class="nav-item-left"><span aria-hidden="true">🏠</span><span class="nav-item-text">Syllabus</span></span>
+        </a>
+
+        <div class="nav-group-label">Lecture 1 · Published</div>
+        <a class="nav-item" href="#lecture-1" data-route="lecture-1">
+          <span class="nav-item-left"><span aria-hidden="true">📽</span><span class="nav-item-text">Slides / Notes</span></span>
+          <span class="nav-pill" id="nav-pill-mode">Slides</span>
+        </a>
+        <a class="nav-item" href="#lab-1" data-route="lab-1">
+          <span class="nav-item-left"><span aria-hidden="true">🧪</span><span class="nav-item-text">Lab 1 Workbench</span></span>
+          <span class="nav-pill" id="nav-pill-lab">0/4</span>
+        </a>
+        <a class="nav-item" href="#checkpoints-1" data-route="checkpoints-1">
+          <span class="nav-item-left"><span aria-hidden="true">✅</span><span class="nav-item-text">Checkpoints (Q1–Q6)</span></span>
+          <span class="nav-pill" id="nav-pill-cp">0/6</span>
+        </a>
+        <a class="nav-item" href="#notes" data-route="notes">
+          <span class="nav-item-left"><span aria-hidden="true">📝</span><span class="nav-item-text">Study Notes</span></span>
+        </a>
+
+        <div class="nav-group-label">Upcoming Lectures (2–8)</div>
+        <div id="planned-lectures-nav"></div>
+
+        <div class="nav-group-label">Capstone Case Study</div>
+        <a class="nav-item" href="#capstone" data-route="capstone">
+          <span class="nav-item-left"><span aria-hidden="true">🔒</span><span class="nav-item-text">Pixel Phone + Buds</span></span>
+          <span class="nav-pill" id="nav-pill-capstone">Prereq 1/7</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-mini-head">
+          <span>Lecture 1 Progress</span>
+          <span id="sidebar-progress-pct">0/20 (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="sidebar-progress-fill"></div>
+        </div>
+        <div class="footer-actions">
+          <button type="button" class="icon-btn" id="theme-toggle">☾ Dark</button>
+          <button type="button" class="icon-btn" id="repo-path-btn" title="Configure optional local QEMU checkout path for VS Code links">⚙ Path</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Main Column -->
+    <div class="main-area">
+      <header class="mobile-topbar">
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn">☰ Menu</button>
+        <strong style="font-size:14px;">CS 290Q · QEMU</strong>
+        <a class="mobile-menu-btn" href="#lab-1" style="text-decoration:none;">Lab 1</a>
+      </header>
+
+      <div class="content-layout">
+        <main class="page-main" id="page-main"></main>
+        <aside class="toc-panel" id="toc-panel" aria-label="On this page" style="display:none;"></aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local data bundle (file:// safe, zero CORS) -->
+  <script src="./web/course-data.js"></script>
+  <!-- Optional Mermaid renderer (graceful fallback when offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js" defer onerror="void 0"></script>
+  <script src="./web/app.js" defer></script>
+</body>
+</html>
