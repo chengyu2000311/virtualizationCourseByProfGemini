@@ -2085,3 +2085,108 @@ body.theater-mode .slide-stage {
     display: none;
   }
 }
+
+/* Multi-Lecture Sidebar & New Widget Styles */
+.lec-nav-group {
+  margin-bottom: 3px;
+}
+
+.lec-sub-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 0 6px 14px;
+  margin-left: 10px;
+  border-left: 2px solid var(--border);
+}
+
+.lec-sub-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12.2px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.lec-sub-link:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.lec-sub-link.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tree-box {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border-radius: var(--radius-sm);
+  padding: 13px 15px;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.qtest-console {
+  font-family: var(--font-mono);
+  font-size: 12.2px;
+  line-height: 1.55;
+  background: var(--code-bg);
+  color: #a7f3d0;
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  min-height: 120px;
+  max-height: 220px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  margin-top: 10px;
+}
+
+.syndrome-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.syndrome-cell {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  padding: 9px 11px;
+}
+
+.syndrome-key {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-subtle);
+}
+
+.syndrome-val {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 2px 0;
+}
+
+.syndrome-note {
+  font-size: 11.8px;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+@media (max-width: 900px) {
+  .syndrome-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -2,7 +2,7 @@
 
 > **Live Course Portal**: [https://chengyu2000311.github.io/virtualizationCourseByProfGemini/](https://chengyu2000311.github.io/virtualizationCourseByProfGemini/)
 >
-> **Course Overview**: A self-paced, university-style systems course (modeled on MIT 6.828 / 6.1810 and Stanford graduate OS seminars) covering **QEMU internals and virtualization engineering**. Classical virtualization theory is paired line-by-line with your local QEMU `11.2.50` checkout and hands-on labs tailored for Apple Silicon macOS.
+> **Course Overview**: A self-paced, university-style systems course (modeled on MIT 6.828 / 6.1810 and Stanford graduate OS seminars) covering **QEMU internals and virtualization engineering**. Classical virtualization theory is paired line-by-line with QEMU `11.2.50` internals and hands-on labs tailored for Apple Silicon macOS.
 
 ---
 
@@ -30,14 +30,21 @@
 └── lectures/
     ├── lecture-01-slides.md                   # Lecture 1 slide deck (default web view)
     ├── lecture-01-overview-and-boot.md        # Lecture 1 full notes (Notes mode)
-    ├── lecture-02-qom-and-qdev.md             # Lecture 2 (planned)
-    ├── lecture-03-memory-subsystem.md         # Lecture 3 (planned)
-    ├── lecture-04-tcg-frontend-and-ir.md      # Lecture 4 (planned)
-    ├── lecture-05-tcg-backend-softmmu.md      # Lecture 5 (planned)
-    ├── lecture-06-hvf-and-kvm.md              # Lecture 6 (planned)
-    ├── lecture-07-devices-irq-virtio.md       # Lecture 7 (planned)
-    ├── lecture-08-observability-and-qtest.md  # Lecture 8 (planned)
-    └── capstone-pixel-phone-buds.md           # Capstone case study (prerequisites: Lec 1-7)
+    ├── lecture-02-slides.md                   # Lecture 2 slide deck
+    ├── lecture-02-qom-and-qdev.md             # Lecture 2 full notes
+    ├── lecture-03-slides.md                   # Lecture 3 slide deck
+    ├── lecture-03-memory-subsystem.md         # Lecture 3 full notes
+    ├── lecture-04-slides.md                   # Lecture 4 slide deck
+    ├── lecture-04-tcg-frontend-and-ir.md      # Lecture 4 full notes
+    ├── lecture-05-slides.md                   # Lecture 5 slide deck
+    ├── lecture-05-tcg-backend-softmmu.md      # Lecture 5 full notes
+    ├── lecture-06-slides.md                   # Lecture 6 slide deck
+    ├── lecture-06-hvf-and-kvm.md              # Lecture 6 full notes
+    ├── lecture-07-slides.md                   # Lecture 7 slide deck
+    ├── lecture-07-devices-irq-virtio.md       # Lecture 7 full notes
+    ├── lecture-08-slides.md                   # Lecture 8 slide deck
+    ├── lecture-08-observability-and-qtest.md  # Lecture 8 full notes
+    └── capstone-pixel-phone-buds.md           # Capstone case study (Unlocked: Lec 1-7 complete!)
 ```
 
 > **How to Use**:
@@ -49,19 +56,17 @@
 
 ## 2. Standard Format per Lecture
 
-This course proceeds one lecture at a time. Each lecture includes:
+Every lecture includes:
 
-1. **Slides Deck (default view)**: Concise, scannable university-lecture slides with collapsible speaker notes, keyboard navigation, and embedded interactive widgets.
+1. **Slides Deck (default view)**: Concise, scannable university-lecture slides with collapsible speaker notes, keyboard navigation (`←`/`→`/`Space`/`G`/`N`/`F`), and an embedded interactive widget.
 2. **Full Lecture Notes**: Deep-dive written reference with Mermaid architecture/sequence diagrams and exact `file:line` source walkthroughs.
-3. **Required Reading**: Classic papers, university course references, and local QEMU source reading anchors.
-4. **Hands-on Lab**: Reproducible experiments on `build/qemu-system-aarch64` (Monitor, `--trace`, `--preconfig`, `lldb`, `qtest`).
-5. **Recitation / Checkpoints**: 3-6 conceptual questions with collapsible reference answers.
+3. **Required Reading**: Classic papers, university course references, and upstream QEMU source reading anchors.
+4. **Hands-on Lab**: Verified reproducible experiments using `$QEMU_BIN` (Monitor, `--trace`, `--preconfig`, bare-metal AArch64 payloads, `lldb`, `qtest`).
+5. **Recitation / Checkpoints**: 4-6 conceptual questions with collapsible reference answers.
 
 ---
 
 ## 3. Reference University Courses & Papers
-
-Most top US undergraduate OS courses use QEMU as the lab platform for a teaching kernel (xv6 / JOS / Pintos) and dedicate only 1-2 lectures to virtualization theory. We combine those foundations with systems-focused references to bridge theory and QEMU engineering:
 
 | Source | Coverage | Role in This Course |
 | :--- | :--- | :--- |
@@ -81,23 +86,22 @@ Most top US undergraduate OS courses use QEMU as the lab platform for a teaching
 
 ---
 
-## 4. Course Schedule (8 Lectures + Capstone)
+## 4. Course Schedule (All 8 Lectures + Capstone Published)
 
 | Status | Lecture | Topic | Core Source & Doc Anchors |
 | :---: | :---: | :--- | :--- |
-| `[x]` | **Lec 1** | [Virtualization Landscape, QEMU Boot State Machine, Event Loop & BQL](./lectures/lecture-01-overview-and-boot.md) ([Slides](./lectures/lecture-01-slides.md)) | `system/main.c`, `system/vl.c`, `system/runstate.c`, `util/main-loop.c`, `include/hw/core/qdev.h`, `include/qemu/main-loop.h` |
-| `[ ]` | **Lec 2** | **QOM & qdev: Building a Virtual Motherboard in C**<br>`TypeInfo`, inheritance/interfaces, properties, `realize` lifecycle, dissecting ARM `virt` | `qom/object.c`, `hw/core/qdev.c`, `hw/arm/virt.c`, `docs/devel/qom.rst` |
-| `[ ]` | **Lec 3** | **Memory Subsystem & MMIO Dispatch**<br>`MemoryRegion`, `AddressSpace`, `FlatView`, RAM backing, and MMIO callback routing | `docs/devel/memory.rst`, `system/memory.c`, `info mtree` |
-| `[ ]` | **Lec 4** | **TCG Dynamic Binary Translation (Part 1): Frontend & IR**<br>Translation Blocks (TBs), `decodetree`, Guest ops -> TCG ops, `-d in_asm,op,out_asm` | `docs/devel/tcg.rst`, `docs/devel/tcg-ops.rst`, `accel/tcg/`, `target/arm/` |
-| `[ ]` | **Lec 5** | **TCG Dynamic Binary Translation (Part 2): Backend, SoftMMU & MTTCG**<br>Software TLB, block chaining, code cache invalidation, and multi-threaded memory ordering | `accel/tcg/`, `tcg/aarch64/`, `docs/devel/multi-thread-tcg.rst` |
-| `[ ]` | **Lec 6** | **Hardware-Assisted Virtualization: HVF (macOS) vs KVM (Linux)**<br>vCPU loops, Stage-2/EPT page tables, MMIO VMExit handling, and interrupt injection | `accel/hvf/`, `accel/kvm/`, `target/arm/hvf/` |
-| `[ ]` | **Lec 7** | **Devices, Interrupts (GIC/IRQ), VirtIO & IOThread Concurrency**<br>IRQ/GPIO wiring, PL011/PCIe anatomy, Virtqueues, and `AioContext` / IOThreads | `docs/devel/qdev-api.rst`, `docs/devel/virtio-backends.rst`, `docs/devel/multiple-iothreads.rst` |
-| `[ ]` | **Lec 8** | **Observability & Building Your First Custom MMIO Device + `qtest`**<br>Monitor/QMP, tracing, GDB stub, implementing a minimal MMIO device and verifying with `qtest` | `tests/qtest/`, `docs/devel/tracing.rst`, `docs/system/gdb.rst` |
-| `Locked` | **Capstone** | [**Case Study: Virtualizing "Pixel Phone + Pixel Buds"**](./lectures/capstone-pixel-phone-buds.md)<br>**Prerequisites: Lec 1-7** · Cuttlefish (`crosvm`/QEMU) + `virtio-bt` + `RootCanal` + QEMU TCG/Renode | `virtio-bt`, `RootCanal`, `Bumble`, `TCG`, `HVF/KVM` |
+| `[x]` | **Lec 1** | [Virtualization Landscape, QEMU Boot State Machine, Event Loop & BQL](./lectures/lecture-01-overview-and-boot.md) ([Slides](./lectures/lecture-01-slides.md)) | `system/main.c`, `system/vl.c`, `system/runstate.c`, `util/main-loop.c` |
+| `[x]` | **Lec 2** | [QOM & qdev: Building a Virtual Motherboard in C](./lectures/lecture-02-qom-and-qdev.md) ([Slides](./lectures/lecture-02-slides.md)) | `qom/object.c`, `hw/core/qdev.c`, `hw/arm/virt.c`, `docs/devel/qom.rst` |
+| `[x]` | **Lec 3** | [Memory Subsystem & MMIO Dispatch](./lectures/lecture-03-memory-subsystem.md) ([Slides](./lectures/lecture-03-slides.md)) | `include/system/memory.h`, `system/memory.c`, `system/physmem.c` |
+| `[x]` | **Lec 4** | [TCG Dynamic Binary Translation (Part 1): Frontend & IR](./lectures/lecture-04-tcg-frontend-and-ir.md) ([Slides](./lectures/lecture-04-slides.md)) | `accel/tcg/translator.c`, `accel/tcg/translate-all.c`, `target/arm/tcg/` |
+| `[x]` | **Lec 5** | [TCG Dynamic Binary Translation (Part 2): Backend, SoftMMU & MTTCG](./lectures/lecture-05-tcg-backend-softmmu.md) ([Slides](./lectures/lecture-05-slides.md)) | `tcg/tcg.c`, `accel/tcg/cpu-exec.c`, `accel/tcg/cputlb.c`, `tcg/aarch64/` |
+| `[x]` | **Lec 6** | [Hardware-Assisted Virtualization: HVF (macOS) vs KVM (Linux)](./lectures/lecture-06-hvf-and-kvm.md) ([Slides](./lectures/lecture-06-slides.md)) | `accel/hvf/`, `target/arm/hvf/hvf.c`, `accel/kvm/kvm-all.c` |
+| `[x]` | **Lec 7** | [Devices, Interrupts (GIC/IRQ), VirtIO & IOThread Concurrency](./lectures/lecture-07-devices-irq-virtio.md) ([Slides](./lectures/lecture-07-slides.md)) | `hw/char/pl011.c`, `hw/intc/arm_gicv3.c`, `hw/virtio/`, `iothread.c` |
+| `[x]` | **Lec 8** | [Observability, Custom MMIO Device & `qtest`](./lectures/lecture-08-observability-and-qtest.md) ([Slides](./lectures/lecture-08-slides.md)) | `hw/misc/edu.c`, `hw/misc/pvpanic-mmio.c`, `tests/qtest/` |
+| `[x]` | **Capstone** | [**Case Study: Virtualizing "Pixel Phone + Pixel Buds"**](./lectures/capstone-pixel-phone-buds.md) (Unlocked — Lec 1-7 complete!) | `virtio-bt`, `RootCanal`, `Bumble`, `TCG`, `HVF/KVM` |
 
 ---
 
-## 5. Current Progress
+## 5. Course Status
 
-- Published: **Lecture 1** — [Slides Deck](./lectures/lecture-01-slides.md) · [Full Notes](./lectures/lecture-01-overview-and-boot.md)
-- Next step: Go through the Lecture 1 slides, complete Lab 1.1-1.4, self-test Q1-Q6, then start Lecture 2.
+- **Complete**: All **8 lectures** (Slides + Notes + Verified Labs + Checkpoints + 11 interactive widgets) and the **Capstone Case Study** are published!
